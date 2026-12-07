@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <clipPath id="badgeClip">
+      <rect x="2" y="2" width="60" height="60" rx="14" />
+    </clipPath>
+    <linearGradient id="paddockRed" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E10600" />
+      <stop offset="100%" stop-color="#991B1B" />
+    </linearGradient>
+    <linearGradient id="pitchGreen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#16A34A" />
+      <stop offset="100%" stop-color="#065F46" />
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#badgeClip)">
+    <!-- Left Paddock Racing Red Half -->
+    <polygon points="0,0 40,0 24,64 0,64" fill="url(#paddockRed)" />
+    <!-- Right Pitch Emerald Half -->
+    <polygon points="40,0 64,0 64,64 24,64" fill="url(#pitchGreen)" />
+    <!-- Diagonal Carbon Center Stripe -->
+    <polygon points="36,0 42,0 26,64 20,64" fill="#0F172A" opacity="0.88" />
+    <!-- Subtle Checkered Racing Corner -->
+    <rect x="4" y="4" width="4" height="4" fill="#FFFFFF" opacity="0.22" />
+    <rect x="12" y="4" width="4" height="4" fill="#FFFFFF" opacity="0.22" />
+    <rect x="8" y="8" width="4" height="4" fill="#FFFFFF" opacity="0.22" />
+    <!-- Subtle Pitch Center Arc -->
+    <circle cx="58" cy="54" r="11" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity="0.22" />
+  </g>
+
+  <!-- Outer Crisp Frame -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#0F172A" stroke-opacity="0.28" stroke-width="2" />
+
+  <!-- LEFT: Stylized F1 Speed Emblem -->
+  <g transform="translate(5, 22)">
+    <!-- Top speed ribbon of F -->
+    <path d="M2 5 C5 1 9 0 15 0 L20 0 L18.2 3.2 L14 3.2 C10.4 3.2 8.4 4.2 6.8 6.4 L2 5 Z" fill="#FFFFFF" />
+    <!-- Middle speed bar of F -->
+    <path d="M1 10.2 C3.4 7.4 6.5 6.4 11.4 6.4 L16.2 6.4 L14.4 9.5 L10.2 9.5 C7.5 9.5 6 10.3 4.6 12.6 L0.2 12.6 L1 10.2 Z" fill="#FFFFFF" />
+    <!-- Slanted '1' fin -->
+    <polygon points="21.5,0 25.4,0 18.2,12.6 14.3,12.6" fill="#FFFFFF" />
+  </g>
+
+  <!-- CENTER: Bold Ampersand -->
+  <circle cx="32" cy="32" r="7.4" fill="#0F172A" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.2" />
+  <text x="32" y="36.2" text-anchor="middle" fill="#FDE047" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="900">&amp;</text>
+
+  <!-- RIGHT: Classic Football (Soccer Ball) -->
+  <g transform="translate(49.5, 32)">
+    <circle cx="0" cy="0" r="9.6" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.3" />
+    <!-- Central Pentagon -->
+    <polygon points="0,-3.8 3.6,-1.2 2.2,3.1 -2.2,3.1 -3.6,-1.2" fill="#0F172A" />
+    <!-- Seam Lines -->
+    <line x1="0" y1="-3.8" x2="0" y2="-7.2" stroke="#0F172A" stroke-width="1" />
+    <line x1="3.6" y1="-1.2" x2="6.8" y2="-2.4" stroke="#0F172A" stroke-width="1" />
+    <line x1="2.2" y1="3.1" x2="4.6" y2="6.2" stroke="#0F172A" stroke-width="1" />
+    <line x1="-2.2" y1="3.1" x2="-4.6" y2="6.2" stroke="#0F172A" stroke-width="1" />
+    <line x1="-3.6" y1="-1.2" x2="-6.8" y2="-2.4" stroke="#0F172A" stroke-width="1" />
+    <!-- Outer Edge Panels -->
+    <polygon points="-2.4,-9.2 2.4,-9.2 0,-7.1" fill="#0F172A" />
+    <polygon points="8.6,-4.4 9.5,-0.2 6.8,-2.4" fill="#0F172A" />
+    <polygon points="6.8,6.6 2.9,9.1 4.6,6.1" fill="#0F172A" />
+    <polygon points="-6.8,6.6 -2.9,9.1 -4.6,6.1" fill="#0F172A" />
+    <polygon points="-8.6,-4.4 -9.5,-0.2 -6.8,-2.4" fill="#0F172A" />
+  </g>
+</svg>
