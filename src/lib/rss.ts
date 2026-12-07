@@ -2,9 +2,22 @@ export interface ParsedFeedItem {
   title: string;
   link: string;
   description: string;
+  paragraphs: string[];
   pubDate: string;
   guid: string;
   imageUrl?: string;
+}
+
+function extractParagraphsFromHtml(rawHtml: string): string[] {
+  const decoded = decodeHtmlEntities(rawHtml);
+  const pMatches = [...decoded.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)];
+  if (pMatches.length > 0) {
+    return pMatches
+      .map((m) => stripHtml(m[1]))
+      .filter((t) => t.length >= 25 && !/^continue reading/i.test(t));
+  }
+  const plain = stripHtml(decoded);
+  return plain ? [plain] : [];
 }
 
 function extractImageUrl(block: string): string | undefined {
@@ -125,13 +138,14 @@ export function parseRssOrAtom(xml: string, limit = 15): ParsedFeedItem[] {
         extractTag(block, "description") ||
         extractTag(block, "media:description");
       const description = stripHtml(rawDesc);
+      const paragraphs = extractParagraphsFromHtml(rawDesc);
       const pubDate =
         stripHtml(extractTag(block, "pubDate")) ||
         stripHtml(extractTag(block, "dc:date"));
       const guid = stripHtml(extractTag(block, "guid")) || link || title;
       const imageUrl = extractImageUrl(block);
       if (title) {
-        items.push({ title, link, description, pubDate, guid, imageUrl });
+        items.push({ title, link, description, paragraphs, pubDate, guid, imageUrl });
       }
     }
     return items;
@@ -148,13 +162,14 @@ export function parseRssOrAtom(xml: string, limit = 15): ParsedFeedItem[] {
         extractTag(block, "summary") ||
         extractTag(block, "content");
       const description = stripHtml(rawDesc);
+      const paragraphs = extractParagraphsFromHtml(rawDesc);
       const pubDate =
         stripHtml(extractTag(block, "published")) ||
         stripHtml(extractTag(block, "updated"));
       const guid = stripHtml(extractTag(block, "id")) || link || title;
       const imageUrl = extractImageUrl(block);
       if (title) {
-        items.push({ title, link, description, pubDate, guid, imageUrl });
+        items.push({ title, link, description, paragraphs, pubDate, guid, imageUrl });
       }
     }
   }

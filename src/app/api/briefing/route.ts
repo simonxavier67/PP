@@ -200,9 +200,10 @@ function classifyStory(
 function buildInAppBrief(
   title: string,
   description: string,
+  rssParagraphs: string[],
   source: string,
   clubTag: string
-): { summary: string; paragraphs: string[]; takeaways: string[]; next: string } {
+): { summary: string; paragraphs: string[]; takeaways: string[] } {
   const clean = stripHtml(description);
   const sentences = clean
     .split(/(?<=[.!?])\s+/)
@@ -212,32 +213,20 @@ function buildInAppBrief(
   const summary =
     sentences.slice(0, 2).join(" ") ||
     clean ||
-    `Live sports desk update from ${source} covering ${clubTag}.`;
+    `Live sports update from ${source} (${clubTag}).`;
 
-  const paragraphs: string[] = [];
-  if (sentences.length >= 4) {
-    paragraphs.push(sentences.slice(0, 2).join(" "));
-    paragraphs.push(sentences.slice(2, 5).join(" "));
-    if (sentences.length > 5) {
-      paragraphs.push(sentences.slice(5, 8).join(" "));
-    }
-  } else {
-    paragraphs.push(summary);
-    paragraphs.push(
-      `This live briefing was pulled directly from ${source}'s official feed for your ${clubTag} desk. Paddock & Pitch surfaces verified headlines without algorithmic doomscrolling or clickbait sidebars.`
-    );
-  }
+  const paragraphs =
+    rssParagraphs.length > 0 ? rssParagraphs : [summary];
 
   const takeaways =
     sentences.length >= 2
       ? sentences.slice(0, 3)
-      : [`Headline: ${title}`, `Verified feed source: ${source} (${clubTag}).`];
+      : [summary];
 
   return {
     summary: summary.length > 260 ? `${summary.slice(0, 257)}…` : summary,
     paragraphs,
     takeaways,
-    next: `Auto-refresh checks ${source} and other verified sports desks on your chosen interval so breaking updates appear automatically.`,
   };
 }
 
@@ -297,11 +286,12 @@ export async function GET(request: NextRequest) {
         const brief = buildInAppBrief(
           item.title,
           item.description,
+          item.paragraphs,
           src.name,
           meta.clubTag
         );
         const wordCount = brief.paragraphs.join(" ").split(/\s+/).length;
-        const readMin = Math.max(1, Math.min(4, Math.ceil(wordCount / 140)));
+        const readMin = Math.max(1, Math.min(6, Math.ceil(wordCount / 180)));
 
         liveStories.push({
           id: `live-${slugHash(item.guid || item.title)}`,
@@ -322,7 +312,6 @@ export async function GET(request: NextRequest) {
             { label: "Source", value: src.name },
             { label: "Feed Status", value: "Live Sync" },
           ],
-          next: brief.next,
           url: item.link || src.url,
           image: item.imageUrl || getStoryCoverImage(meta.category, liveStories.length),
           isLive: true,
